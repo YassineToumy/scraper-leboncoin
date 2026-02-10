@@ -33,8 +33,8 @@ load_dotenv()
 # CONFIGURATION
 # ============================================================
 
-MONGODB_URI = os.getenv("MONGODB_URI")
-MONGODB_DATABASE = os.getenv("MONGODB_DATABASE")
+MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://72.60.215.111:27018")
+MONGODB_DATABASE = os.getenv("MONGODB_DATABASE", "leboncoin")
 COLLECTION_NAME = "locationsPlus"
 
 # API limits
@@ -48,8 +48,8 @@ DEFAULT_STEP = 200      # Starting step size in €
 MIN_STEP = 10           # Minimum step before we force-scrape
 
 # Delays
-PAGE_DELAY_MIN = int(os.getenv("PAGE_DELAY_MIN"))
-PAGE_DELAY_MAX = int(os.getenv("PAGE_DELAY_MAX"))
+PAGE_DELAY_MIN = int(os.getenv("PAGE_DELAY_MIN", "10"))
+PAGE_DELAY_MAX = int(os.getenv("PAGE_DELAY_MAX", "20"))
 LONG_PAUSE_EVERY = random.randint(5, 8)
 LONG_PAUSE_MIN = 30
 LONG_PAUSE_MAX = 60
