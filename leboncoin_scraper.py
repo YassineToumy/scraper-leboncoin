@@ -33,7 +33,7 @@ load_dotenv()
 # CONFIGURATION
 # ============================================================
 
-MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://72.60.215.111:27018")
+MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://mongodb:27017")
 MONGODB_DATABASE = os.getenv("MONGODB_DATABASE", "leboncoin")
 COLLECTION_NAME = "locationsPlus"
 

@@ -1,9 +1,26 @@
 version: "3.8"
 
 services:
+  mongodb:
+    image: mongo:7
+    container_name: leboncoin-mongodb
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+
   scraper:
     build: .
     container_name: leboncoin-scraper
     restart: unless-stopped
-    env_file:
-      - .env
+    depends_on:
+      - mongodb
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017
+      - MONGODB_DATABASE=leboncoin
+      - PAGE_DELAY_MIN=10
+      - PAGE_DELAY_MAX=20
+
+volumes:
+  mongo_data:
